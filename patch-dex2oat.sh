@@ -129,15 +129,13 @@ c_changed = patch(ohos_c, [
     (
         "struct vo_ohos_state {\n"
         "    struct mp_log *log;\n"
-        "    OHNativeWindow *native_window;\n"
-        "};\n",
+        "    OHNativeWindow *native_window;\n",
         "struct vo_ohos_state {\n"
         "    struct mp_log *log;\n"
         "    OHNativeWindow *native_window;\n"
         "    // true: mpv created the window from surfaceId and must destroy it.\n"
         "    // false: borrowed OHNativeWindow* passed by the App (YourPipe wid protocol).\n"
-        "    bool owns_window;\n"
-        "};\n",
+        "    bool owns_window;\n",
     ),
     # B) YourPipe wid 协议：wid < 2^40 借用 OHNativeWindow*，否则当作 surfaceId
     (
